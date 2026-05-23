@@ -1,4 +1,4 @@
-<x-layouts.marketing title="DailyStars | Homeschool Routines That Stick">
+<x-layouts.marketing title="DailyStars | Homeschool Routines Kids Actually Stick To">
     <section class="marketing-hero overflow-hidden rounded-3xl p-6 sm:p-10">
         <div class="grid items-center gap-8 lg:grid-cols-2">
             <div>
