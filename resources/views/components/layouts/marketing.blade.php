@@ -1,11 +1,37 @@
+@props([
+    'title'       => 'DailyStars',
+    'description' => 'DailyStars helps homeschool families turn daily tasks into momentum kids can feel — with stars, streaks, and rewards that build real consistency.',
+    'image'       => null,
+])
+
+@php
+    $ogImage = $image ?? asset('images/DailyStarsOG.webp');
+    $ogUrl   = url()->current();
+@endphp
+
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'DailyStars' }}</title>
-    <meta name="description" content="Turn your homeschool day into a game kids want to finish.">
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $description }}">
+
+    {{-- Open Graph --}}
+    <meta property="og:type"        content="website">
+    <meta property="og:site_name"   content="DailyStars">
+    <meta property="og:url"         content="{{ $ogUrl }}">
+    <meta property="og:title"       content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:image"       content="{{ $ogImage }}">
+
+    {{-- Twitter / X card --}}
+    <meta name="twitter:card"        content="summary_large_image">
+    <meta name="twitter:title"       content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+    <meta name="twitter:image"       content="{{ $ogImage }}">
+
     <link rel="icon" type="image/png" href="{{ asset('dailystars-favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
