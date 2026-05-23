@@ -5,7 +5,7 @@
 ])
 
 @php
-    $ogImage = $image ?? asset('images/DailyStars OG 2.webp');
+    $ogImage = $image ?? asset('images/DailyStars_OG_2.webp');
     $ogUrl   = url()->current();
 @endphp
 
