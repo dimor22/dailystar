@@ -18,6 +18,18 @@ class ParentDashboard extends Component
 
     public array $rewardStatuses = [];
 
+    public string $rewardSearch = '';
+
+    public int $rewardPage = 1;
+
+    public int $rewardPerPage = 10;
+
+    public int $rewardTotalPages = 1;
+
+    public int $rewardTotal = 0;
+
+    public array $rewardStatusesPaged = [];
+
     public array $activityLogs = [];
 
     public string $activitySearch = '';
@@ -64,6 +76,8 @@ class ParentDashboard extends Component
         if (! $parent) {
             $this->kids = [];
             $this->rewardStatuses = [];
+            $this->rewardStatusesPaged = [];
+            $this->rewardTotal = 0;
             $this->activityLogs = [];
             $this->parentEmail = '';
             $this->parentTimezone = '';
@@ -263,6 +277,29 @@ class ParentDashboard extends Component
             ->values()
             ->all();
 
+        $rewardSearch = strtolower(trim($this->rewardSearch));
+        $filteredRewards = collect($this->rewardStatuses)
+            ->filter(function (array $reward) use ($rewardSearch) {
+                if ($rewardSearch === '') {
+                    return true;
+                }
+
+                return str_contains(strtolower($reward['kid']), $rewardSearch)
+                    || str_contains(strtolower($reward['item']), $rewardSearch)
+                    || ($reward['redeemed_at'] !== null && str_contains(strtolower($reward['redeemed_at']), $rewardSearch));
+            })
+            ->values();
+
+        $this->rewardTotal = $filteredRewards->count();
+        $this->rewardTotalPages = max(1, (int) ceil($this->rewardTotal / $this->rewardPerPage));
+        $this->rewardPage = min(max(1, $this->rewardPage), $this->rewardTotalPages);
+
+        $rewardOffset = ($this->rewardPage - 1) * $this->rewardPerPage;
+        $this->rewardStatusesPaged = $filteredRewards
+            ->slice($rewardOffset, $this->rewardPerPage)
+            ->values()
+            ->all();
+
         $logs = ActivityLog::query()
             ->with(['kid', 'task'])
             ->whereHas('kid', fn ($query) => $query->where('parent_id', $parent->id))
@@ -425,6 +462,24 @@ class ParentDashboard extends Component
     public function nextActivityDayPage(): void
     {
         $this->activityDayPage = min($this->activityTotalDayPages, $this->activityDayPage + 1);
+    }
+
+    public function updatedRewardSearch(): void
+    {
+        $this->rewardPage = 1;
+        $this->loadDashboard();
+    }
+
+    public function previousRewardPage(): void
+    {
+        $this->rewardPage = max(1, $this->rewardPage - 1);
+        $this->loadDashboard();
+    }
+
+    public function nextRewardPage(): void
+    {
+        $this->rewardPage = min($this->rewardTotalPages, $this->rewardPage + 1);
+        $this->loadDashboard();
     }
 
     public function updateTimezone(): void
