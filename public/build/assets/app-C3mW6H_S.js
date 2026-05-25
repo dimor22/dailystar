@@ -1,0 +1,1 @@
+import"./bootstrap-BuG9aa18.js";document.addEventListener("livewire:init",()=>{const i=()=>window.matchMedia("(max-width: 1023px)").matches;Livewire.on("scroll-to-edit-form",()=>{i()&&requestAnimationFrame(()=>{window.scrollTo({top:100,behavior:"smooth"})})})});
