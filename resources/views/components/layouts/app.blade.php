@@ -43,11 +43,11 @@
     }"
     x-on:toast.window="showToast($event.detail)"
 >
-    <main class="mx-auto 2xl:max-w-[80vw] p-6 min-w-[448px]">
+    <main class="mx-auto w-full max-w-6xl p-4 sm:p-6 2xl:max-w-[80vw]">
         {{ $slot }}
     </main>
 
-    <div class="pointer-events-none fixed right-4 top-4 z-[100] flex w-full max-w-sm flex-col gap-3">
+    <div class="pointer-events-none fixed inset-x-4 top-4 z-[100] flex max-w-sm flex-col gap-3 sm:right-4 sm:left-auto sm:w-full">
         <template x-for="toast in toasts" :key="toast.id">
             <div
                 x-transition:enter="transform ease-out duration-200"
