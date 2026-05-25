@@ -81,6 +81,8 @@ class StarRewardsManager extends Component
         $this->formActive = (bool) $reward->active;
         $this->formOrderNumber = (int) $reward->order_number;
         $this->formStarsNeeded = (int) $reward->stars_needed;
+
+        $this->dispatch('scroll-to-edit-form');
     }
 
     public function updateReward(): void

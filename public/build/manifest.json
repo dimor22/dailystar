@@ -1,22 +1,29 @@
 {
+  "_bootstrap-BuG9aa18.js": {
+    "file": "assets/bootstrap-BuG9aa18.js",
+    "name": "bootstrap"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-blU1-ObP.css",
+    "file": "assets/app-DV4gASd9.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BuG9aa18.js",
+    "file": "assets/app-CrX5OGpK.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "_bootstrap-BuG9aa18.js"
+    ]
   },
   "resources/js/marketing.js": {
-    "file": "assets/marketing-DGuF58ax.js",
+    "file": "assets/marketing-DLaLAUqq.js",
     "name": "marketing",
     "src": "resources/js/marketing.js",
     "isEntry": true,
     "imports": [
-      "resources/js/app.js"
+      "_bootstrap-BuG9aa18.js"
     ]
   }
 }

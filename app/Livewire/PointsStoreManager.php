@@ -70,6 +70,8 @@ class PointsStoreManager extends Component
         $this->formImage = null;
         $this->removeCurrentImage = false;
         $this->formActive = (bool) $item->active;
+
+        $this->dispatch('scroll-to-edit-form');
     }
 
     public function updateItem(): void

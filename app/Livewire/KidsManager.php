@@ -161,6 +161,8 @@ class KidsManager extends Component
             ->all();
 
         $this->updatedAssignedTaskIds();
+
+        $this->dispatch('scroll-to-edit-form');
     }
 
     public function updateKid(): void

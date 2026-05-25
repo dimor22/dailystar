@@ -77,6 +77,8 @@ class StreakBonusesManager extends Component
         $this->removeCurrentImage = false;
         $this->formDayTarget = (int) $bonus->day_target;
         $this->formBonusType = (string) (int) $bonus->bonus_type;
+
+        $this->dispatch('scroll-to-edit-form');
     }
 
     public function updateBonus(): void

@@ -129,6 +129,8 @@ class TasksManager extends Component
             ->first();
         $this->formCategory = (string) ($task->category ?? 'Study');
         $this->formActive = (bool) $task->active;
+
+        $this->dispatch('scroll-to-edit-form');
     }
 
     public function updateTask(): void
