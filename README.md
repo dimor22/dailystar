@@ -73,3 +73,11 @@ php artisan route:list
 php artisan test
 npm run build
 ```
+
+## Contact Form Operations
+
+Set `CONTACT_FORM_ENABLED=false` to temporarily disable the contact form without disabling other email. After changing environment settings, refresh the configuration cache with `php artisan config:cache` when using cached configuration.
+
+Contact form rate limits and duplicate checks use the default Laravel cache. Use a persistent, lock-capable cache in production: the default `file` store works on one server with persistent writable storage. Multiple servers must use a shared store such as Redis. Do not use the `array` cache in production, and note that clearing the cache resets these protections.
+
+The application does not currently list trusted proxies. When deploying behind a reverse proxy or load balancer, configure the actual trusted proxy addresses in `app/Http/Middleware/TrustProxies.php` according to Laravel's trusted proxy documentation. Otherwise visitors may share the proxy's IP limit. Do not trust arbitrary forwarded headers from untrusted clients.

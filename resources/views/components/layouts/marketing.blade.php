@@ -36,7 +36,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css', 'resources/js/marketing.js'])
+    @if (request()->routeIs('marketing.contact'))
+        @vite('resources/css/app.css')
+    @else
+        @vite(['resources/css/app.css', 'resources/js/marketing.js'])
+    @endif
 </head>
 <body class="marketing-body min-h-screen" x-data="{ mobileNavOpen: false }" x-on:keydown.escape.window="mobileNavOpen = false">
     <div class="marketing-bg"></div>
@@ -83,7 +87,7 @@
             >About</a>
             <a
                 href="{{ route('marketing.contact') }}"
-                class="marketing-nav-link text-center {{ request()->routeIs('marketing.contact', 'marketing.contact.submit') ? 'bg-sky-200 text-slate-900 ring-1 ring-sky-300' : '' }}"
+                class="marketing-nav-link text-center {{ request()->routeIs('marketing.contact') ? 'bg-sky-200 text-slate-900 ring-1 ring-sky-300' : '' }}"
                 @click="mobileNavOpen = false"
             >Contact</a>
             <a
@@ -117,7 +121,7 @@
                 >About</a>
                 <a
                     href="{{ route('marketing.contact') }}"
-                    class="marketing-nav-link {{ request()->routeIs('marketing.contact', 'marketing.contact.submit') ? 'bg-sky-200 text-slate-900 ring-1 ring-sky-300' : '' }}"
+                    class="marketing-nav-link {{ request()->routeIs('marketing.contact') ? 'bg-sky-200 text-slate-900 ring-1 ring-sky-300' : '' }}"
                 >Contact</a>
                 <a href="{{ route('marketing.donate') }}" class="marketing-btn marketing-btn-accent">Support Us</a>
                 <a href="{{ route('parent.login') }}" class="marketing-btn marketing-btn-primary">Parent Login</a>
